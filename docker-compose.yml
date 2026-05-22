@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+
+  kasbon-web:
+    container_name: kasbon-warung
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      NODE_ENV: production
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "http://localhost:3000"
+        ]
+
+      interval: 30s
+      timeout: 10s
+      retries: 5
